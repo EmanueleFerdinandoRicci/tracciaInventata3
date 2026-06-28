@@ -1,0 +1,18 @@
+Simulazione 3: "Artist Connectivity" (Versione Finale e Compatibile con Chinook)
+Input GUI: Dropdown Genre (Genere), DatePicker Start/End (Intervallo di date di acquisto dei brani).
+
+PUNTO 1 (Grafo Orientato):
+Nodi: Tutti gli artisti (Artist) che hanno venduto almeno un brano
+(ovvero che compaiono in almeno una fattura Invoice) nel range di date selezionato dall'utente.
+Archi: Esiste un arco diretto dall'artista A all'artista B se entrambi i nodi hanno
+nel loro catalogo complessivo almeno un brano appartenente al Genre selezionato,
+E se l'artista A ha un numero di brani totali in catalogo per quel genere
+maggiore dell'artista B (Tracks_Genere(A)>Tracks_Genere(B)).
+Peso: La differenza tra il numero di brani totali nel genere dell'artista A
+e dell'artista B (Tracks_Genere(A)−Tracks_Genere(B)).
+Ranking: Stampa i 5 artisti con la somma dei pesi degli archi uscenti più alta.
+
+PUNTO 2 (Ricorsione):
+(Invariato) Input: Start Artist, End Artist, PesoMin.
+Trovare il cammino orientato che attraversi solo archi con peso > PesoMin,
+minimizzando il numero di nodi a parità di altre condizioni.
