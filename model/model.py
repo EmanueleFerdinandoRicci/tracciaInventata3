@@ -47,7 +47,7 @@ class Model:
         nodi_con_peso_max = []
         for n in self._graph.nodes:
             score = 0
-            for e in self._graph.neighbors(n):
+            for e in self._graph.successors(n):
                 score += int(self._graph[n][e]['weight'])
             nodi_con_peso_max.append((n, score))
 
